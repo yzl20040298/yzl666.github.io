@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>杨正霖的个人主页</title>
+  <style>
+      /* 全局样式 - 浅黄色主题 */
+      * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+      }
+
+      body {
+          font-family: "Microsoft YaHei", Arial, sans-serif;
+          background: linear-gradient(135deg, #fffde7 0%, #fff9c4 100%); /* 浅黄色渐变背景 */
+          max-width: 1000px;
+          margin: 0 auto;
+          padding: 20px;
+          font-size: 16px;
+          line-height: 1.6;
+          color: #5d4037; /* 深棕色文字，与黄色搭配 */
+          min-height: 100vh;
+      }
+
+      /* 主要内容容器 */
+      .container {
+          background-color: rgba(255, 255, 255, 0.95); /* 半透明白色背景 */
+          padding: 30px;
+          border-radius: 15px;
+          box-shadow: 0 8px 30px rgba(251, 192, 45, 0.2); /* 黄色阴影 */
+          border: 1px solid #ffecb3; /* 浅黄色边框 */
+          backdrop-filter: blur(5px);
+      }
+
+      /* 标题样式 */
+      h1 {
+          color: #f57c00; /* 橙色标题 */
+          text-align: center;
+          margin-bottom: 25px;
+          padding-bottom: 15px;
+          font-size: 36px;
+          font-weight: 600;
+          position: relative;
+          text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+      }
+
+      /* 标题下方的装饰线 */
+      h1::after {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 30%;
+          width: 40%;
+          height: 3px;
+          background: linear-gradient(to right, #ffb300, #ff8f00, #f57c00);
+          border-radius: 2px;
+      }
+
+      h2 {
+          color: #ff8f00; /* 亮橙色副标题 */
+          margin: 30px 0 20px 0;
+          padding-bottom: 10px;
+          border-bottom: 2px solid #ffecb3;
+          font-size: 24px;
+      }
+
+      /* 个人介绍区域 - 突出显示 */
+      .intro {
+          background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+          padding: 20px;
+          border-radius: 10px;
+          border-left: 6px solid #ffb300;
+          margin: 20px 0;
+          box-shadow: 0 4px 15px rgba(255, 193, 7, 0.2);
+      }
+
+      .intro p {
+          font-size: 18px;
+          line-height: 1.8;
+          margin-bottom: 10px;
+          color: #5d4037;
+          padding: 8px 0;
+      }
+
+      .intro p strong {
+          color: #e65100; /* 深橙色名字 */
+          font-weight: 700;
+          font-size: 20px;
+      }
+
+      .intro p em {
+          color: #d84315; /* 砖红色座右铭 */
+          font-style: italic;
+          font-weight: 500;
+          background: rgba(255, 255, 255, 0.7);
+          padding: 2px 8px;
+          border-radius: 4px;
+      }
+
+      /* Padding示例区域 - 根据图片样式 */
+      .padding-demo {
+          margin: 40px 0;
+          padding: 20px;
+          background: #fffde7;
+          border-radius: 10px;
+          border: 2px solid #ffd54f;
+      }
+
+      .padding-demo h2 {
+          text-align: center;
+          color: #f57c00;
+          margin-bottom: 25px;
+      }
+
+      /* 根据图片中的padding示例样式 */
+      .example-item {
+          margin: 12px 0;
+          padding: 15px 20px;
+          background: white;
+          border-radius: 8px;
+          border-left: 5px solid;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+          font-family: 'Consolas', 'Monaco', monospace;
+          font-size: 16px;
+          color: #333;
+      }
+
+      /* 四个值的示例 */
+      .example-four {
+          border-left-color: #4caf50; /* 绿色 */
+          background: #f1f8e9;
+      }
+
+      /* 三个值的示例 */
+      .example-three {
+          border-left-color: #2196f3; /* 蓝色 */
+          background: #e3f2fd;
+      }
+
+      /* 两个值的示例 */
+      .example-two {
+          border-left-color: #ff9800; /* 橙色 */
+          background: #fff3e0;
+      }
+
+      /* 一个值的示例 */
+      .example-one {
+          border-left-color: #9c27b0; /* 紫色 */
+          background: #f3e5f5;
+      }
+
+      /* 列表样式 */
+      ul, ol {
+          margin: 20px 0;
+          padding-left: 30px;
+      }
+
+      li {
+          margin-bottom: 8px;
+          padding: 10px 15px;
+          border-radius: 6px;
+          background: #fff8e1; /* 浅黄色列表项 */
+          border-left: 4px solid #ffb300;
+          transition: transform 0.2s;
+      }
+
+      li:hover {
+          transform: translateX(5px);
+          background: #ffecb3;
+      }
+
+      /* 链接样式 */
+      a {
+          display: inline-block;
+          color: #e65100; /* 深橙色链接 */
+          text-decoration: none;
+          font-weight: bold;
+          margin: 15px 0;
+          padding: 12px 25px;
+          border: 2px solid #ffb300;
+          border-radius: 8px;
+          background: linear-gradient(135deg, #fff3e0 0%, #ffecb3 100%);
+          transition: all 0.3s ease;
+          box-shadow: 0 3px 10px rgba(255, 179, 0, 0.2);
+      }
+
+      a:hover {
+          background: linear-gradient(135deg, #ffb300 0%, #ff8f00 100%);
+          color: white;
+          transform: translateY(-3px);
+          box-shadow: 0 5px 15px rgba(255, 179, 0, 0.4);
+      }
+
+      /* 表格样式 */
+      table {
+          width: 100%;
+          border-collapse: collapse;
+          margin: 25px 0;
+          border: 2px solid #ffb300;
+          border-radius: 10px;
+          overflow: hidden;
+          box-shadow: 0 4px 12px rgba(255, 179, 0, 0.15);
+      }
+
+      th, td {
+          padding: 15px;
+          text-align: left;
+          border-bottom: 1px solid #ffe082;
+      }
+
+      th {
+          background: linear-gradient(135deg, #ffb300 0%, #ff8f00 100%);
+          color: white;
+          font-weight: 600;
+      }
+
+      tr:nth-child(even) {
+          background-color: #fff8e1;
+      }
+
+      tr:hover {
+          background-color: #ffecb3; /* 浅黄色悬停 */
+      }
+
+      /* 表单样式 */
+      form {
+          background: #fff8e1;
+          padding: 25px;
+          border-radius: 10px;
+          margin-top: 30px;
+          border: 1px solid #ffd54f;
+      }
+
+      form p {
+          margin-bottom: 20px;
+      }
+
+      input, textarea {
+          width: 100%;
+          max-width: 500px;
+          font-size: 16px;
+          padding: 12px 15px;
+          margin-top: 8px;
+          border: 2px solid #ffd54f;
+          border-radius: 6px;
+          background: white;
+          transition: all 0.3s ease;
+      }
+
+      input:focus, textarea:focus {
+          outline: none;
+          border-color: #ff8f00;
+          box-shadow: 0 0 0 3px rgba(255, 179, 0, 0.2);
+      }
+
+      button[type="submit"] {
+          background: linear-gradient(135deg, #ffb300 0%, #ff8f00 100%);
+          color: white;
+          border: none;
+          padding: 12px 30px;
+          font-size: 16px;
+          border-radius: 8px;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          display: block;
+          margin: 0 auto;
+          font-weight: 600;
+          box-shadow: 0 3px 10px rgba(255, 179, 0, 0.3);
+      }
+
+      button[type="submit"]:hover {
+          background: linear-gradient(135deg, #ff8f00 0%, #f57c00 100%);
+          transform: translateY(-2px);
+          box-shadow: 0 5px 15px rgba(255, 179, 0, 0.4);
+      }
+
+      /* 装饰性元素 */
+      .decoration {
+          text-align: center;
+          margin: 20px 0;
+      }
+
+      .sun-icon {
+          font-size: 24px;
+          color: #ffb300;
+          margin: 0 5px;
+      }
+
+      /* 响应式设计 */
+      @media (max-width: 768px) {
+          .container {
+              padding: 20px;
+          }
+
+          h1 {
+              font-size: 28px;
+          }
+
+          h2 {
+              font-size: 20px;
+          }
+
+          .intro p {
+              font-size: 16px;
+          }
+      }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- 装饰性太阳图标 -->
+  <div class="decoration">
+    <span class="sun-icon">☀️</span>
+    <span class="sun-icon">🌟</span>
+    <span class="sun-icon">✨</span>
+  </div>
+
+  <h1>yzl - 杨正霖的个人主页</h1>
+
+  <div class="intro">
+    <p>大家好！我叫<strong>杨正霖</strong>，今年21岁。</p>
+    <p>我是一名<strong>大数据专业</strong>的学生，热衷于探索数据世界的奥秘。</p>
+    <p>我的兴趣爱好广泛，平常喜欢：</p>
+    <ul class="hobbies">
+      <li>🏓 <strong>打乒乓球</strong> - 锻炼身体</li>
+      <li>💻 <strong>编程</strong> - 特别是Python和前端开发</li>
+      <li>🌄 <strong>旅游</strong> - 探索不同地方的风土人情</li>
+    </ul>
+    <p>我的座右铭是：<em>"天道酬勤，努力必有收获"</em></p>
+    <img src="1.jpg" alt="我的照片" width="400">
+  </div>
+    <h2>我的技能</h2>
+  <ul>
+    <li>HTML 网页制作与设计</li>
+    <li>Python 编程与数据分析</li>
+    <li>Office 办公软件高级应用</li>
+    <li>CSS样式设计与响应式布局</li>
+  </ul>
+
+  <h2>学习计划</h2>
+  <ol>
+    <li>深入学习 HTML5 和 CSS3 高级特性</li>
+    <li>掌握 JavaScript 交互编程与DOM操作</li>
+    <li>学习响应式网页设计与移动端适配</li>
+    <li>探索前端框架Vue.js的基础应用</li>
+  </ol>
+
+  <a href="http://www.baidu.com/" target="_blank">访问百度搜索</a>
+
+  <h2>联系方式</h2>
+  <table>
+    <tr>
+      <th>联系方式</th>
+      <th>内容</th>
+    </tr>
+    <tr>
+      <td>邮箱</td>
+      <td>yzl@example.com</td>
+    </tr>
+    <tr>
+      <td>电话</td>
+      <td>138-1234-5678</td>
+    </tr>
+    <tr>
+      <td>GitHub</td>
+      <td>github.com/yangzhenglin</td>
+    </tr>
+  </table>
+
+  <h2>给我留言</h2>
+  <form>
+    <p>
+      <label>你的名字：</label><br>
+      <input type="text" name="name" placeholder="请输入你的名字">
+    </p>
+    <p>
+      <label>留言内容：</label><br>
+      <textarea name="message" rows="6" placeholder="请在这里写下你的留言..."></textarea>
+    </p>
+    <p>
+      <button type="submit">提交留言</button>
+    </p>
+  </form>
+
+  <!-- 底部装饰 -->
+  <div class="decoration">
+    <span class="sun-icon">🌻</span>
+    <span class="sun-icon">🌼</span>
+    <span class="sun-icon">🌞</span>
+  </div>
+</div>
+
+<script>
+  // 简单的交互效果
+  document.addEventListener('DOMContentLoaded', function() {
+    const listItems = document.querySelectorAll('li');
+    listItems.forEach(item => {
+      item.addEventListener('click', function() {
+        this.style.backgroundColor = '#ffd54f';
+        setTimeout(() => {
+          this.style.backgroundColor = '';
+        }, 300);
+      });
+    });
+  });
+</script>
+</body>
+</html>
